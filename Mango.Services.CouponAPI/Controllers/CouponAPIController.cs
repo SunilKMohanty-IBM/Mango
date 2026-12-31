@@ -34,7 +34,7 @@ namespace Mango.Services.CouponAPI.Controllers
             catch (Exception ex)
             {
                 _response.IsSuccess = false;
-                _response.Message = ex.Message;
+                _response.ErrorMessage = ex.Message;
             }
 
             if(!_response.IsSuccess) return BadRequest(_response);
@@ -53,7 +53,7 @@ namespace Mango.Services.CouponAPI.Controllers
                 if (coupon == null)
                 {
                     _response.IsSuccess = false;
-                    _response.Message = $"Coupon with id {id} not found.";
+                    _response.ErrorMessage = $"Coupon with id {id} not found.";
                     return NotFound(_response);
                 }
 
@@ -63,7 +63,7 @@ namespace Mango.Services.CouponAPI.Controllers
             catch (Exception ex)
             {
                 _response.IsSuccess = false;
-                _response.Message = ex.Message;
+                _response.ErrorMessage = ex.Message;
             }
 
             if(!_response.IsSuccess) return BadRequest(_response);
@@ -81,7 +81,7 @@ namespace Mango.Services.CouponAPI.Controllers
                 if (coupon == null)
                 {
                     _response.IsSuccess = false;
-                    _response.Message = $"Coupon with code {code} not found.";
+                    _response.ErrorMessage = $"Coupon with code {code} not found.";
                     return NotFound(_response);
                 }
 
@@ -91,7 +91,7 @@ namespace Mango.Services.CouponAPI.Controllers
             catch (Exception ex)
             {
                 _response.IsSuccess = false;
-                _response.Message = ex.Message;
+                _response.ErrorMessage = ex.Message;
             }
             if(!_response.IsSuccess) return BadRequest(_response);
             return Ok(_response);
@@ -107,7 +107,7 @@ namespace Mango.Services.CouponAPI.Controllers
                 if (couponDto.CouponId > 0)
                 {
                     _response.IsSuccess = false;
-                    _response.Message = "CouponId must be empty for creating a new coupon.";
+                    _response.ErrorMessage = "CouponId must be empty for creating a new coupon.";
                     return BadRequest(_response);
                 }
 
@@ -119,7 +119,7 @@ namespace Mango.Services.CouponAPI.Controllers
             catch (Exception ex)
             {
                 _response.IsSuccess = false;
-                _response.Message = ex.Message;
+                _response.ErrorMessage = ex.Message;
             }
 
             if (!_response.IsSuccess) return BadRequest(_response);
@@ -136,14 +136,14 @@ namespace Mango.Services.CouponAPI.Controllers
                 if(couponDto.CouponId == 0)
                 {
                     _response.IsSuccess = false;
-                    _response.Message = "Coupon Id is required.";
+                    _response.ErrorMessage = "Coupon Id is required.";
                     return BadRequest(_response);
                 }
 
                 if(!CouponExists(couponDto.CouponId))
                 {
                     _response.IsSuccess = false;
-                    _response.Message = $"Coupon with id {couponDto.CouponId} not found.";
+                    _response.ErrorMessage = $"Coupon with id {couponDto.CouponId} not found.";
                     return NotFound(_response);
                 }
 
@@ -155,7 +155,7 @@ namespace Mango.Services.CouponAPI.Controllers
             catch (Exception ex)
             {
                 _response.IsSuccess = false;
-                _response.Message = ex.Message;
+                _response.ErrorMessage = ex.Message;
             }
 
             if (!_response.IsSuccess) return BadRequest(_response);
@@ -175,7 +175,7 @@ namespace Mango.Services.CouponAPI.Controllers
                 if(coupon == null)
                 {
                     _response.IsSuccess = false;
-                    _response.Message = $"Coupon with id {id} not found.";
+                    _response.ErrorMessage = $"Coupon with id {id} not found.";
                     return NotFound(_response);
                 }
 
@@ -185,7 +185,7 @@ namespace Mango.Services.CouponAPI.Controllers
             catch (Exception ex)
             {
                 _response.IsSuccess = false;
-                _response.Message = ex.Message;
+                _response.ErrorMessage = ex.Message;
             }
 
             if (!_response.IsSuccess) return BadRequest(_response);
