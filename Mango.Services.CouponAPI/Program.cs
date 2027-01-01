@@ -16,7 +16,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddAutoMapper(o =>
 {
     o.CreateMap<CouponDto, Coupon>().ReverseMap();
-    o.LicenseKey = builder.Configuration["Licences:AutoMapper"];
+    o.LicenseKey = builder.Configuration["LicenseKeys:AutoMapper"];
 });
 var app = builder.Build();
 

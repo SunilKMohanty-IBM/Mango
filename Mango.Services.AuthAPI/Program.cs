@@ -27,7 +27,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddOpenApi();
 builder.Services.AddAutoMapper(o =>
 {
-    o.LicenseKey = builder.Configuration["Licences:AutoMapper"];
+    o.LicenseKey = builder.Configuration["LicenseKeys:AutoMapper"];
 });
 var app = builder.Build();
 
