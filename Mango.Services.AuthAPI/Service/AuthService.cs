@@ -47,24 +47,15 @@ namespace Mango.Services.AuthAPI.Service
 
             if (user == null || isValid == false)
             {
-                return new LoginResponseDto() { User = null, Token = "" };
+                return new LoginResponseDto() { Token = null };
             }
 
             //if user was found , Generate JWT Token
             var roles = await _userManager.GetRolesAsync(user);
             var token = _jwtTokenGenerator.GenerateToken(user, roles);
 
-            UserDto userDTO = new()
-            {
-                Email = user.Email!,
-                ID = user.Id!,
-                Name = user.Name!,
-                PhoneNumber = user.PhoneNumber!
-            };
-
             LoginResponseDto loginResponseDto = new LoginResponseDto()
             {
-                User = userDTO,
                 Token = token
             };
 

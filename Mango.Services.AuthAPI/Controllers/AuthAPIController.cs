@@ -38,7 +38,7 @@ namespace Mango.Services.AuthAPI.Controllers
         public async Task<IActionResult> Login([FromBody] LoginRequestDto model)
         {
             var loginResponse = await _authService.Login(model);
-            if (loginResponse.User == null)
+            if (string.IsNullOrEmpty(loginResponse.Token))
             {
                 _response.IsSuccess = false;
                 _response.Message = "Username or password is incorrect";
