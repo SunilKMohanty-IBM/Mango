@@ -9,7 +9,7 @@ namespace Mango.Web.Models
 
         public bool IsSuccess { get; set; } = true;
 
-        public string? ErrorMessage { get; set; }
+        public string? Message { get; set; }
 
         public T? GetResult<T>() =>
             JsonConvert.DeserializeObject<T>(Convert.ToString(Result) ?? string.Empty);

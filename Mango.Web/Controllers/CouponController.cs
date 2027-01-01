@@ -23,7 +23,7 @@ namespace Mango.Web.Controllers
             }
             else
             {
-                TempData["error"] = responseDto?.ErrorMessage;
+                TempData["error"] = responseDto?.Message;
             }
             
             return View(coupons);
@@ -48,7 +48,7 @@ namespace Mango.Web.Controllers
                 }
                 else
                 {
-                    TempData["error"] = response?.ErrorMessage;
+                    TempData["error"] = response?.Message;
                 }
             }
             return View(model);
@@ -65,7 +65,7 @@ namespace Mango.Web.Controllers
             }
             else
             {
-                TempData["error"] = responseDto?.ErrorMessage;
+                TempData["error"] = responseDto?.Message;
             }
 
             return NotFound();
@@ -83,7 +83,7 @@ namespace Mango.Web.Controllers
             }
             else
             {
-                TempData["error"] = responseDto?.ErrorMessage;
+                TempData["error"] = responseDto?.Message;
             }
             return View(couponDto);
         }

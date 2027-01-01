@@ -47,13 +47,13 @@ namespace Mango.Web.Service
                         return new ResponseDto
                         {
                             IsSuccess = false,
-                            ErrorMessage = "You are not authorized to access this resource."
+                            Message = "You are not authorized to access this resource."
                         };
                     case System.Net.HttpStatusCode.Forbidden:
                         return new ResponseDto
                         {
                             IsSuccess = false,
-                            ErrorMessage = "You do not have permission to access this resource."
+                            Message = "You do not have permission to access this resource."
                         };
                 }
 
@@ -68,7 +68,7 @@ namespace Mango.Web.Service
                 var dto = new ResponseDto
                 {
                     IsSuccess = false,
-                    ErrorMessage = ex.Message
+                    Message = ex.Message
                 };
                 return dto;
             }

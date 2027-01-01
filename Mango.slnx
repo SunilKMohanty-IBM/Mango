@@ -3,6 +3,7 @@
     <Project Path="Mango.Web/Mango.Web.csproj" />
   </Folder>
   <Folder Name="/Services/">
+    <Project Path="Mango.Services.AuthAPI/Mango.Services.AuthAPI.csproj" Id="8c9686c7-56be-4227-99db-8c23cc2f8d48" />
     <Project Path="Mango.Services.CouponAPI/Mango.Services.CouponAPI.csproj" />
   </Folder>
 </Solution>
