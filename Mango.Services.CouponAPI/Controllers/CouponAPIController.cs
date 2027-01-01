@@ -2,6 +2,8 @@ using AutoMapper;
 using Mango.Services.CouponAPI.Data;
 using Mango.Services.CouponAPI.Models;
 using Mango.Services.CouponAPI.Models.Dto;
+using Mango.Services.Shared.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,6 +11,8 @@ namespace Mango.Services.CouponAPI.Controllers
 {
     [Route("api/coupons")]
     [ApiController]
+    //[Authorize]
+    [Authorize(Roles = "ADMIN")]
     public class CouponAPIController : ControllerBase
     {
         private readonly AppDbContext _db;
@@ -72,6 +76,7 @@ namespace Mango.Services.CouponAPI.Controllers
 
         [HttpGet]
         [Route("GetByCode/{code}")]
+        [AllowAnonymous]
         public async Task<ActionResult<ResponseDto>> GetByCode(string code)
         {
             try
@@ -100,6 +105,7 @@ namespace Mango.Services.CouponAPI.Controllers
         // POST: api/Coupon
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
+        [Authorize(Roles = "ADMIN")]
         public async Task<ActionResult<ResponseDto>> CreateCoupon([FromBody] CouponDto couponDto)
         {
             try
@@ -129,6 +135,7 @@ namespace Mango.Services.CouponAPI.Controllers
         // PUT: api/Coupon/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut]
+        [Authorize(Roles = "ADMIN")]
         public async Task<ActionResult<ResponseDto>> UpdateCoupon([FromBody] CouponDto couponDto)
         {
             try
@@ -166,6 +173,7 @@ namespace Mango.Services.CouponAPI.Controllers
         [HttpDelete("{id}")]
         //[HttpDelete]
         //[Route("{id:int}")]
+        [Authorize(Roles = "ADMIN")]
         public async Task<ActionResult<ResponseDto>> DeleteCoupon(int? id)
         {
             try

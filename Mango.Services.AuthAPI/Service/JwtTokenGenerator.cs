@@ -25,7 +25,8 @@ namespace Mango.Services.AuthAPI.Service
             var claimList = new List<Claim>
             {
                 new Claim(JwtRegisteredClaimNames.Sub,applicationUser.Id!),
-                new Claim(JwtRegisteredClaimNames.Email,applicationUser.Email!),                
+                new Claim(JwtRegisteredClaimNames.Email,applicationUser.Email!),
+                new Claim(JwtRegisteredClaimNames.PhoneNumber,applicationUser.PhoneNumber!),
                 new Claim(JwtRegisteredClaimNames.Name,applicationUser.UserName!),
                 new Claim(JwtRegisteredClaimNames.GivenName,applicationUser.Name!),
             };

@@ -1,6 +1,7 @@
 using Mango.Services.CouponAPI.Data;
 using Mango.Services.CouponAPI.Models;
 using Mango.Services.CouponAPI.Models.Dto;
+using Mango.Services.Shared.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -18,6 +19,9 @@ builder.Services.AddAutoMapper(o =>
     o.CreateMap<CouponDto, Coupon>().ReverseMap();
     o.LicenseKey = builder.Configuration["LicenseKeys:AutoMapper"];
 });
+
+builder.AddJwtAuthentication();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -29,6 +33,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

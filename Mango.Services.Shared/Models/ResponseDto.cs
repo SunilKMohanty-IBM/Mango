@@ -1,4 +1,8 @@
-﻿namespace Mango.Services.CouponAPI.Models.Dto
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Mango.Services.Shared.Models
 {
     public class ResponseDto
     {
